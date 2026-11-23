@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi compromiso con el reciclaje</title>
+<style>
+body { font-family: Arial; background: #e8f5e9; margin: 0; padding: 20px; }
+.contenedor { background: white; max-width: 600px; margin: auto; padding: 25px; border-radius: 15px; }
+h1 { color: #2e7d32; text-align: center; }
+label { font-weight: bold; display: block; margin-top: 15px; }
+input, select, textarea { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+button { background: #2e7d32; color: white; padding: 12px; width: 100%; border: none; border-radius: 10px; font-size: 16px; margin-top: 20px; cursor: pointer; }
+button:hover { background: #1b5e20; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+<h1> Mi compromiso con el reciclaje</h1>
+<p>¡Únete a ECO-VENADOS TRANSFORMANDO EL ENTORNO! Llena el formulario y haz tu compromiso.</p>
+
+<form action="resultado.php" method="POST">
+  <label>1. Nombre:</label>
+  <input type="text" name="nombre" required>
+
+  <label>2. Edad:</label>
+  <input type="number" name="edad" required>
+
+  <label>3. Grupo:</label>
+  <input type="text" name="grupo" placeholder="Ej. 3-A" required>
+
+  <label>4. Residuo que generas con mayor frecuencia:</label>
+  <select name="residuo" required>
+    <option value="">-- Selecciona --</option>
+    <option>Papel y cartón</option>
+    <option>Plástico</option>
+    <option>Metal</option>
+    <option>Vidrio</option>
+    <option>Residuos orgánicos</option>
+    <option>Aparatos electrónicos</option>
+  </select>
+
+  <label>5. ¿Separas tus residuos?</label>
+  <select name="separa" required>
+    <option value="">-- Selecciona --</option>
+    <option>Sí</option>
+    <option>No</option>
+    <option>Algunas veces</option>
+  </select>
+
+  <label>6. ¿Qué acción realizas para cuidar al ambiente?</label>
+  <textarea name="accion" rows="3" required></textarea>
+
+  <label>7. Selecciona un compromiso:</label>
+  <select name="compromiso" required>
+    <option value="">-- Selecciona --</option>
+    <option>Reducir el uso de plástico</option>
+    <option>Separar residuos</option>
+    <option>Reutilizar materiales</option>
+    <option>Participar en campañas</option>
+    <option>Reciclar aparatos electrónicos</option>
+  </select>
+
+  <label>8. Comentario o propuesta:</label>
+  <textarea name="comentario" rows="3"></textarea>
+
+  <button type="submit">Enviar compromiso</button>
+</form>
+</div>
+</body>
+</html>

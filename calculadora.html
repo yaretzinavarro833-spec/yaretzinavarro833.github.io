@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ECO-Calculadora | ¿Ayudas o dañas al planeta?</title>
+<style>
+body { font-family: Arial; background: #e8f5e9; margin: 0; padding: 20px; }
+.contenedor { background: white; max-width: 650px; margin: auto; padding: 25px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+h1 { color: #2e7d32; text-align: center; }
+p.sub { text-align: center; color: #555; }
+label { font-weight: bold; display: block; margin-top: 18px; }
+input, select { width: 100%; padding: 11px; margin-top: 5px; border-radius: 10px; border: 1px solid #ccc; box-sizing: border-box; }
+button { background: #2e7d32; color: white; padding: 14px; width: 100%; border: none; border-radius: 12px; font-size: 17px; margin-top: 22px; cursor: pointer; }
+button:hover { background: #1b5e20; }
+#resultado { display: none; margin-top: 25px; padding: 20px; border-radius: 15px; text-align: center; }
+.emoji-grande { font-size: 60px; }
+.tarjetas { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+.tarjeta { background: #f1f8e9; padding: 12px; border-radius: 12px; flex: 1; min-width: 140px; }
+.tarjeta b { display: block; font-size: 22px; color: #2e7d32; }
+.barra { background: #ddd; border-radius: 10px; height: 20px; margin-top: 10px; overflow: hidden; }
+#relleno { height: 100%; width: 0%; background: #66bb6a; transition: 0.8s; }
+a.volver { display: block; text-align: center; margin-top: 20px; color: #2e7d32; }
+</style>
+</head>
+<body>
+<div class="contenedor">
+<h1>🌱 ECO-Calculadora</h1>
+<p class="sub">¿Cuánto reciclas? Descubre si tu acción <b>ayuda o daña</b> al planeta</p>
+
+<label>Tu nombre:</label>
+<input type="text" id="nombre" placeholder="Ej. Sofía">
+
+<label>1. ¿Cuántas botellas de plástico usas a la semana?</label>
+<input type="number" id="plastico" value="5" min="0">
+
+<label>2. ¿Cuántos cuadernos / hojas de papel usas al mes?</label>
+<input type="number" id="papel" value="20" min="0">
+
+<label>3. ¿Cuántas latas de aluminio usas a la semana?</label>
+<input type="number" id="latas" value="3" min="0">
+
+<label>4. ¿Cuántas botellas de vidrio usas al mes?</label>
+<input type="number" id="vidrio" value="2" min="0">
+
+<label>5. ¿Separas tus residuos?</label>
+<select id="separa">
+  <option value="1">Sí, siempre</option>
+  <option value="0.5">Algunas veces</option>
+  <option value="0">No, nunca</option>
+</select>
+
+<label>6. ¿Reutilizas cosas antes de tirarlas?</label>
+<select id="reutiliza">
+  <option value="1">Sí, siempre</option>
+  <option value="0.5">A veces</option>
+  <option value="0">No</option>
+</select>
+
+<label>7. ¿Participas en campañas de limpieza o reciclaje?</label>
+<select id="campana">
+  <option value="1">Sí</option>
+  <option value="0">No</option>
+</select>
+
+<button onclick="calcular()">Calcular mi impacto 🌎</button>
+
+<div id="resultado">
+  <div class="emoji-grande" id="emoji">🌎</div>
+  <h2 id="tituloRes">Tu resultado</h2>
+  <p id="mensaje"></p>
+
+  <div class="barra"><div id="relleno"></div></div>
+  <p><b>Tu nivel ECO: <span id="porcentaje">0</span>%</b></p>
+
+  <div class="tarjetas">
+    <div class="tarjeta"><b id="kgAno">0 kg</b>Reciclas al año</div>
+    <div class="tarjeta"><b id="co2">0 kg</b>CO2 que evitas</div>
+    <div class="tarjeta"><b id="arboles">0</b>Árboles que salvas</div>
+  </div>
+
+  <p id="consejo" style="margin-top:15px; background:#fff3e0; padding:12px; border-radius:10px;"></p>
+</div>
+
+<a class="volver" href="index.html"> Regresar a Inicio</a>
+<a class="volver" href="formulario.php"> Ir a Mi Compromiso con el Reciclaje</a>
+</div>
+
+<script>
+function calcular(){
+  let nombre = document.getElementById("nombre").value || "Eco-Venado";
+  let plastico = Number(document.getElementById("plastico").value);
+  let papel = Number(document.getElementById("papel").value);
+  let latas = Number(document.getElementById("latas").value);
+  let vidrio = Number(document.getElementById("vidrio").value);
+  let separa = Number(document.getElementById("separa").value);
+  let reutiliza = Number(document.getElementById("reutiliza").value);
+  let campana = Number(document.getElementById("campana").value);
+
+  // Cálculos estimados
+  // 1 botella PET = 0.025 kg, 1 hoja = 0.005 kg, 1 lata = 0.015 kg, 1 botella vidrio = 0.3 kg
+  let kgSemana = (plastico * 0.025) + (latas * 0.015);
+  let kgMes = (papel * 0.005) + (vidrio * 0.3);
+  let kgAnoTotal = (kgSemana * 52 + kgMes * 12);
+
+  // Solo cuenta lo que realmente recicla según si separa
+  let kgReciclado = Math.round(kgAnoTotal * (0.2 + separa * 0.8));
+  let co2 = Math.round(kgReciclado * 1.5); // 1 kg reciclado evita aprox 1.5 kg de CO2
+  let arboles = (papel * 12 * 0.005 * separa / 15).toFixed(1); // 1 árbol = aprox 15 kg papel
+
+  // Puntaje ECO 0-100
+  let puntos = (separa * 35) + (reutiliza * 35) + (campana * 30);
+  let porcentaje = Math.round(puntos);
+
+  let titulo, mensaje, emoji, color, consejo;
+
+  if(porcentaje >= 80){
+    titulo = "¡Eres unhéroe eco! ";
+    emoji = "✔️🌎";
+    mensaje = `${nombre}, ¡wow! Tu acción BENEFICIA muchísimo al planeta. Reciclas, reutilizas y cuidas tu entorno. ¡Sigue así!`;
+    color = "#c8e6c9";
+    consejo = " Reto: Invita a 3 amigos a hacer esta calculadora y a firmar su compromiso.";
+  } else if(porcentaje >= 40){
+    titulo = "¡Vas bien, pero puedes mejorar! ";
+    emoji = "🌱";
+    mensaje = `${nombre}, tu acción AYUDA al planeta, pero todavía generas daño cuando no separas o no reutilizas. ¡Estás a un paso de ser Héroe ECO!`;
+    color = "#fff9c4";
+    consejo = " Tip: Empieza separando tu plástico y papel desde hoy. Usa un bote para cada material en tu casa.";
+  } else {
+    titulo = " Tu acción está DAÑANDO al planeta";
+    emoji = "😢🌍";
+    mensaje = `${nombre}, por ahora tu acción genera mucho DAÑO: la basura que no separas termina en rellenos, contamina el agua y el suelo y produce gases que calientan el planeta. ¡Pero puedes cambiarlo hoy!`;
+    color = "#ffcdd2";
+    consejo = " Tip urgente: Hoy mismo empieza con 1 cambio: lleva tu termo en vez de comprar botellas y separa tus botellas de plástico.";
+  }
+
+  document.getElementById("resultado").style.display = "block";
+  document.getElementById("resultado").style.background = color;
+  document.getElementById("emoji").innerText = emoji;
+  document.getElementById("tituloRes").innerText = titulo;
+  document.getElementById("mensaje").innerText = mensaje;
+  document.getElementById("porcentaje").innerText = porcentaje;
+  document.getElementById("relleno").style.width = porcentaje + "%";
+  document.getElementById("kgAno").innerText = kgReciclado + " kg";
+  document.getElementById("co2").innerText = co2 + " kg";
+  document.getElementById("arboles").innerText = arboles;
+  document.getElementById("consejo").innerText = consejo;
+  document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-image: url("fondo2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+
+/* MENÚ DE NAVEGACIÓN */
+
+.menu {
+    background: linear-gradient(135deg, #FFFFFF, #74E4FF);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    box-shadow: 0 4px 15px #0C71C6;
+    border-bottom: 2px solid #007BD2;
+}
+
+
+/* LOGO */
+
+.logo {
+    color: #00D9CD;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* LISTA DEL MENÚ */
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* ENLACES DEL MENÚ */
+
+.menu ul li a {
+    display: block;
+    text-decoration: none;
+    color: #008FCE;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 11px 17px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+
+/* EFECTO DEL MENÚ */
+
+.menu ul li a:hover {
+    background-color: #24A9B8;
+    color: WHITE;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #0B6D6E;
+}
+
+
+/* ENCABEZADO */
+
+header {
+    background: linear-gradient(135deg, #6D9E46, #6D9E46);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 35px;
+    color: #DDE88E;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+    color: #F3FBF7;
+    line-height: 1.7;
+    max-width: 1000px;
+    margin: auto;
+}
+
+
+/* BANNER PRINCIPAL */
+
+.banner {
+    width: 90%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    margin: 30px auto;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px #C5F4D6;
+}
+
+
+/* INTRODUCCIÓN */
+
+.introduccion {
+    text-align: center;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.introduccion h2 {
+    color: #E6F9F9;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.introduccion p {
+    color: #FFFFFF;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* TÍTULO DE VALORES */
+
+.titulo-valores {
+    text-align: center;
+    color: #E6F9F9;
+    margin-top: 45px;
+    font-size: 28px;
+}
+
+
+
+/* CONTENEDOR DE TARJETAS */
+
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto 60px;
+}
+
+
+/* TARJETAS */
+
+.tarjeta {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #C5F4D6;
+    box-shadow: 0 5px 15px #C5F4D6;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 22px #71E6D8;
+}
+
+
+/* IMÁGENES DE TARJETAS */
+
+.imagen-tarjeta {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.tarjeta:hover .imagen-tarjeta {
+    transform: scale(1.08);
+}
+
+
+/* TEXTO SOBRE LAS IMÁGENES */
+
+.contenido-tarjeta {
+    position: absolute;
+    inset: 0;
+    background: rgba(239, 243, 247, 0.94);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+
+.tarjeta:hover .contenido-tarjeta,
+.tarjeta:focus-within .contenido-tarjeta {
+    opacity: 1;
+}
+
+.contenido-tarjeta h3 {
+    font-size: 23px;
+    color: #71E6D8;
+    margin-bottom: 12px;
+}
+
+.contenido-tarjeta p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2690D8;
+}
+
+
+/* SECCIÓN DE INFORMACIÓN */
+
+.seccion-informacion {
+    text-align: center;
+    padding: 45px 20px;
+    background: #6D9E46;
+}
+
+.seccion-informacion h2 {
+    color: #DDE88E;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.seccion-informacion p {
+    color: #05518E;
+    line-height: 1.7;
+    font-size: 16px;
+    max-width: 750px;
+    margin: 0 auto 25px;
+}
+
+
+/* ENLACES A OTRAS PÁGINAS */
+
+.enlaces-paginas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 950px;
+    margin: 25px auto 0;
+}
+
+.enlaces-paginas a {
+    display: inline-block;
+    background: #63C4BE;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 12px #0B6D6E;
+}
+
+.enlaces-paginas a:hover {
+    background: #AED9C5;
+    transform: translateY(-3px);
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #FFFFFF;
+    color: #24A9B8;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 1.8;
+}
+
+.copyright {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+
+/* ADAPTACIÓN PARA TABLETS */
+
+@media (max-width: 900px) {
+
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .menu {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 10px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .menu ul li a {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 15px;
+    }
+
+    .banner {
+        height: 200px;
+    }
+
+    .introduccion h2 {
+        font-size: 24px;
+    }
+
+    .titulo-valores {
+        font-size: 24px;
+    }
+
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        height: 280px;
+    }
+
+    /* TEXTO SIEMPRE VISIBLE EN CELULARES */
+
+    .contenido-tarjeta {
+        opacity: 1;
+        background: rgba(235, 247, 235, 0.88);
+    }
+
+    .seccion-informacion h2 {
+        font-size: 23px;
+    }
+
+    .enlaces-paginas {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .enlaces-paginas a {
+        width: 90%;
+        max-width: 300px;
+    }
+
+}
