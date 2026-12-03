@@ -88,6 +88,8 @@ header h1 {
     font-size: 35px;
     color: #DDE88E;
     margin-bottom: 12px;
+    text-transform: capitalize;
+    font-family: Verdana;
 }
 
 header p {
@@ -96,6 +98,7 @@ header p {
     line-height: 1.7;
     max-width: 1000px;
     margin: auto;
+    font-style: italic;
 }
 /* BANNER PRINCIPAL */
 
@@ -123,12 +126,15 @@ header p {
     color: #E6F9F9;
     font-size: 28px;
     margin-bottom: 15px;
+    text-transform: capitalize;
+    font-family: Verdana;
 }
 
 .introduccion p {
     color: #FFFFFF;
     line-height: 1.7;
     font-size: 16px;
+    font-family: Verdana;
 }
 /* TÍTULO DE VALORES */
 
@@ -187,6 +193,7 @@ header p {
     color: #DDE88E;
     font-size: 27px;
     margin-bottom: 15px;
+    text-transform: capitalize;
 }
 
 .seccion-informacion p {
@@ -195,6 +202,7 @@ header p {
     font-size: 16px;
     max-width: 750px;
     margin: 0 auto 25px;
+    font-style: italic;
 }
 /* ENLACES A OTRAS PÁGINAS */
 
